@@ -12,12 +12,13 @@ if not os.getenv("OPENAI_API_KEY"):
 # 2. Initialize LangChain's ChatOpenAI
 llm = ChatOpenAI(
     model="gpt-4o-mini",
-    temperature=0.7,  # Try 0.0 to see more consistent outputs
+    temperature=1.0,  # Try 0.0 to see more consistent outputs
 )
 
 # 3. Pin the exact format in the prompt
 prompt = (
     "Give me exactly 5 healthy breakfast ideas. "
+    "Avoid clichés like plain oatmeal, smoothies, and avocado toast. "
     "Format: numbered list (1. to 5.), one line each, no preamble, no closing text."
 )
 
